@@ -27,6 +27,16 @@ Split work into deliverable slices with stable IDs, dependencies, intended user 
 
 Before implementation, map every required criterion to a work item and verification method. Identify which checks belong at the feature, system integration, and acceptance levels, and who can approve any required business sign-off. Reuse existing test and CI commands. Record which stages can share a run and why any check is inapplicable.
 
+### Parallel collaboration
+
+During planning and when dependencies change, assess whether work items can proceed independently. Identify shared files, interfaces, data, services, prerequisites, and ordering constraints. Parallelize only when boundaries and integration contracts are clear and the expected benefit justifies coordination.
+
+When sub-agent tools and applicable session instructions permit delegation, assign independent work proactively. Give each sub-agent a self-contained task with the minimum relevant context, requirement IDs, dependencies, ownership boundaries, expected deliverables, and acceptance checks. Use a fresh or isolated conversation context when the platform supports it. Context isolation does not imply filesystem or service isolation: coordinate shared resources, assign file ownership, and serialize overlapping edits or stateful operations. Respect platform concurrency limits and report blockers promptly.
+
+The lead agent owns the overall plan and decisions. Track assignments and dependencies, collect each result and its evidence, reconcile interfaces and conflicts without overwriting unrelated work, and verify the integrated candidate. The lead runs the applicable cross-module integration checks and final acceptance, updates the shared delivery record, and reports outstanding risks. A sub-agent's completion report alone does not establish overall acceptance.
+
+If delegation is unavailable, prohibited by applicable instructions, or unsuitable because work is tightly coupled, the lead continues the work directly in dependency order. Reassess parallel opportunities as the work evolves.
+
 ### 3. Implement and test features
 
 Implement in dependency order through the normal entry points. First verify observable feature behavior and relevant regression, boundary, failure, and recovery cases. Use focused checks with controlled dependencies where appropriate. Preserve existing callers' behavior outside the agreed scope and address the underlying cause when incorporating user feedback.
