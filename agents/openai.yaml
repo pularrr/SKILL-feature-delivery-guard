@@ -1,6 +1,6 @@
 interface:
   display_name: "功能交付护栏"
-  short_description: "逐项语义回归与验收，控制范围并连续推进未完成功能开发"
-  default_prompt: "Use $feature-delivery-guard to implement my requested features with acceptance checks."
+  short_description: "贯通需求澄清、开发计划、测试、验收与交付"
+  default_prompt: "使用 $feature-delivery-guard 推进这个需求，从澄清和开发计划到测试、阶段验收、整体验收及交付。"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false
